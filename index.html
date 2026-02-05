@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FTTH Verification</title>
+</head>
+<body>
+
+<h2>FTTH Verification Form</h2>
+
+<form id="ftthForm">
+  <input name="verifierName" placeholder="Verifier Name"><br><br>
+  <input name="designation" placeholder="Designation"><br><br>
+  <input name="gpName" placeholder="GP Name"><br><br>
+  <input name="address" placeholder="FTTH Address"><br><br>
+  <input name="phone" placeholder="Phone No"><br><br>
+
+  <select name="doitc">
+    <option value="">DoITC List?</option>
+    <option>Yes</option>
+    <option>No</option>
+  </select><br><br>
+
+  <select name="shift">
+    <option value="">Connection Shift?</option>
+    <option>Yes</option>
+    <option>No</option>
+  </select><br><br>
+
+  <input name="wifiUser" placeholder="Wifi User ID"><br><br>
+  <input name="wifiPass" placeholder="Wifi Password"><br><br>
+
+  <textarea name="remarks" placeholder="Remarks"></textarea><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+document.getElementById("ftthForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  var formData = {};
+  new FormData(this).forEach((v,k)=>formData[k]=v);
+
+  fetch("https://script.google.com/macros/s/AKfycbx2BYRvoykgcRy1rcURwVPNhO-F76JoMv0qqDbdMwqgRTNyXKmltqPqh9WoHhZQHjGA/exec", {
+    method: "POST",
+    body: JSON.stringify(formData)
+  })
+  .then(res => alert("Data Saved Successfully"))
+  .catch(err => alert("Error"));
+});
+</script>
+
+</body>
+</html>
